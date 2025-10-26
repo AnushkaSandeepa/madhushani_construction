@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madushanu Constructions & Material Supply | Sri Lankan Small Business Builders</title>
+  <meta name="description" content="Sri Lankan small business for building construction, full material supply, and equipment/tool rentals. Site delivery across Galle and nearby areas. Owned by Susantha." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --fg: #0f172a;           /* slate-900 */
+      --muted: #475569;        /* slate-600 */
+      --brand: #16a34a;        /* green-600 */
+      --brand-2: #0891b2;      /* cyan-600 */
+      --line: rgba(15,23,42,.12);
+      --card: #f8fafc;         /* slate-50 */
+      --accent: #b45309;       /* amber-700 */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{ margin:0; font-family:'Outfit',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; color:var(--fg); background:var(--bg); line-height:1.6 }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1200px,92vw); margin-inline:auto}
+
+    /* Topbar */
+    .topbar{background:#f1f5f9; color:#0f172a; border-bottom:1px solid var(--line); font-size:.95rem}
+    .topbar .inner{display:flex; justify-content:space-between; align-items:center; padding:.45rem 0}
+    .topbar .left, .topbar .right{display:flex; gap:1rem; align-items:center}
+
+    /* Navbar */
+    .nav{position:sticky; top:0; z-index:50; background:#ffffffcc; backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+    .nav .inner{display:flex; justify-content:space-between; align-items:center; padding:.9rem 0}
+    .brand{display:flex; gap:.7rem; align-items:center}
+    .logo{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-weight:800; color:#052e1c; background:conic-gradient(from 200deg,var(--brand) 0 40%, var(--brand-2) 40% 70%, #10b981 70% 100%); box-shadow:inset 0 2px 8px #ffffff80}
+    .brand h1{font-size:1.1rem; margin:0}
+    .menu{display:flex; gap:1.2rem; align-items:center}
+    .menu a{color:var(--muted)}
+    .menu a:hover{color:var(--fg)}
+    .btn{display:inline-flex; align-items:center; gap:.65rem; padding:.85rem 1.1rem; border-radius:12px; border:1px solid var(--line); background:linear-gradient(135deg, #22c55e, #06b6d4); color:#052e1c; font-weight:700; cursor:pointer; box-shadow:0 10px 22px #06b6d422}
+    .btn-outline{background:#fff; color:var(--fg)}
+
+    /* Hero */
+    .hero{position:relative; isolation:isolate}
+    .hero .bg{position:absolute; inset:0; background:url('Images/const-hero.jpg') center/cover no-repeat; filter:contrast(1.05) saturate(1.05)}
+    .hero .overlay{position:absolute; inset:0; background:linear-gradient( to bottom, #00000070, #00000050, #00000030)}
+    .hero .content{position:relative; color:#fff; padding:6.5rem 0 4rem}
+    .hero h2{font-size:clamp(2.2rem,4vw+1.2rem,4rem); line-height:1.1; margin:.2rem 0 1rem}
+    .hero p{font-size:1.1rem; max-width:62ch; color:#e2e8f0}
+    .hero .cta{display:flex; gap:.8rem; margin-top:1.2rem; flex-wrap:wrap}
+
+    /* Feature Strips */
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:-2.6rem}
+    .feature{background:#fff; border:1px solid var(--line); border-radius:16px; padding:1rem; display:flex; gap:.8rem; align-items:flex-start; box-shadow:0 10px 26px #00000012}
+    .feature i{width:48px; height:48px; border-radius:12px; display:grid; place-items:center; background:#e8faf1; color:#0d3b2a}
+
+    /* Sections */
+    section{padding:4.5rem 0}
+    .section-title{font-size:clamp(1.6rem,2.2vw+1rem,2.2rem); margin:0 0 .8rem}
+    .section-lead{color:var(--muted); margin:0 0 1.4rem}
+
+   
+    /* Services grid */
+    .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.2rem; display:flex; flex-direction:column; gap:.9rem; transition:transform .3s ease, box-shadow .3s ease; box-shadow:0 4px 14px #0000000a}
+    .card:hover{transform:translateY(-4px); box-shadow:0 10px 20px #00000015}
+    .card i{width:50px; height:50px; border-radius:12px; display:grid; place-items:center; background:#ecfdf5; color:var(--brand); font-size:1.4rem}
+    .card h3{margin:.2rem 0 .35rem; font-size:1.15rem; font-weight:700}
+    .card p{margin:0; color:var(--muted); font-size:.95rem}
+
+    /* Materials carousel */
+    .carousel{position:relative; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:#fff}
+    .slides{display:flex; transition:transform .5s ease}
+    .slide{min-width:100%; display:grid; grid-template-columns: 1.1fr .9fr; gap:1rem; align-items:center; padding:1.2rem}
+    .slide .photo{border-radius:14px; border:1px solid var(--line); aspect-ratio:16/10; background-size:cover; background-position:center}
+    .slide h4{margin:.2rem 0 .4rem}
+    .carousel .controls{position:absolute; inset:auto 0 0; display:flex; justify-content:space-between; padding:.6rem}
+    .carousel button{background:#ffffff; color:var(--fg); border:1px solid var(--line); padding:.5rem .8rem; border-radius:10px; cursor:pointer; box-shadow:0 6px 16px #00000010}
+    @media (max-width:860px){ .slide{grid-template-columns:1fr} }
+
+    /* Counters */
+    .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem}
+    .stat{background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.2rem; text-align:center}
+    .stat strong{font-size:1.8rem; display:block}
+    .stat span{color:var(--muted)}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem}
+    .tile{border:1px solid var(--line); border-radius:16px; aspect-ratio:4/3; background-size:cover; background-position:center}
+
+    /* CTA band */
+    .cta-band{background:linear-gradient(135deg,#e9fce8,#e6fbff); border:1px solid var(--line); border-radius:18px; padding:1.4rem; display:flex; justify-content:space-between; align-items:center; gap:1rem}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns:.9fr 1.1fr; gap:1.2rem}
+    form{display:grid; gap:.8rem}
+    input, textarea{background:#fff; color:var(--fg); border:1px solid var(--line); border-radius:12px; padding:.9rem; font:inherit}
+    input::placeholder, textarea::placeholder{color:#94a3b8}
+    .contact-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.2rem}
+
+    /* Footer */
+    footer{padding:2.2rem 0; border-top:1px solid var(--line); color:var(--muted)}
+    .foot{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+
+    /* Animations */
+    .reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:translateY(0)}
+
+    /* Responsive */
+    @media (max-width: 1020px){ .cards{grid-template-columns:repeat(2,1fr)} .contact{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width: 640px){ .menu{display:none} .features{grid-template-columns:1fr} .gallery{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container inner">
+      <a href="#top" class="brand"><img src="Images/LOGO.png" width="85px"><h1>Madushanu Constructions & Material Supply</h1></a>
+      <div class="menu">
+        <a href="#services">Services</a>
+        <a href="#materials">Materials</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact">Get a Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="container content reveal">
+      <h1>Build strong with a trusted Sri Lankan team</h1>
+      <div class="eyebrow" style="display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;color:#e2e8f0"><span style="width:8px;height:8px;border-radius:999px;background:#22c55e"></span> Since 2008 • Small & medium-scale building • Full material supply • Equipment rentals</div>
+      <p>We handle structure, roofing, masonry, and finishes, and we supply all building materials and rent instruments and equipment. Site delivery across Galle and nearby areas with clear pricing.</p>
+      <div class="cta">
+        <a class="btn" href="#materials">See Materials</a>
+        <a class="btn btn-outline" href="#services">View Services</a>
+      </div>
+      
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container reveal">
+      <h3 class="section-title">End-to-end construction services</h3>
+      <p class="section-lead">From foundation to finish, we manage small and medium-scale building projects with expertise.</p>
+      <div class="cards">
+        <div class="card"><img src="/Images/HouseBuild.png"><div><h3>House Builds & Extensions</h3><p>Turnkey builds, additions, and structural upgrades with engineered drawings.</p></div></div>
+        <div class="card"><img src="/Images/meson.png"><div><h3>Masonry & Reinforcement</h3><p>Brickwork, blockwork, rebar cages, and concrete foundations done right.</p></div></div>
+        <div class="card"><img src="/Images/roof.png"><div><h3>Roofing & Carpentry</h3><p>Timber trusses, roofing sheets, and leak-controlled flashing systems.</p></div></div>
+        <div class="card"><img src="/Images/bathroom.png"><div><h3>Bathrooms & Tiling</h3><p>Waterproofing, tiling, and sanitary fittings with durable finishes.</p></div></div>
+        <div class="card"><img src="/Images/renov.png"><div><h3>Renovations & Refurbishments</h3><p>Kitchen makeovers and complete refurbishments with neat handover.</p></div></div>
+        <div class="card"><img src="/Images/road.png"><div><h3>Concrete Road Construction</h3><p>Well-finished concrete roads with proper drainage and long-lasting quality.</p></div></div>
+        <div class="card"><img src="/Images/PAINT.png" ><div><h3>Painting & Finishing</h3><p>Painting for homes, offices, and new constructions using high-quality coatings.</p></div></div>
+        <div class="card"><img src="/Images/fuse.png" alt="Plumbing and Electrical Works"><div><h3>Plumbing & Electrical Works</h3><p>Installation of water, drainage, and electrical systems.</p></div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal" style="background:#fdfaf6; padding:80px 0;">
+    <div class="container" style="text-align:center; max-width:900px;">
+      <h3 class="section-title" style="font-size:2.5rem; margin-bottom:1.5rem; color:#0f172a;">Our Mission</h3>
+      <div style="display:flex; justify-content:center; margin-bottom:1.5rem;">
+        <img src="/Images/engineers-reviewing-plans-stockcake.jpg" 
+            alt="Our Mission" 
+            style="width:160px; height:160px; object-fit:cover; border-radius:50%; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+      </div>
+
+      <p style="font-size:1.1rem; color:#475569; line-height:1.8; margin-bottom:2rem;">
+        At <strong>Madushani Construction & Material Supply</strong>, our mission is to strengthen communities by delivering 
+        <strong>high-quality, affordable, and sustainable construction solutions</strong>. We believe every project—big or small—deserves the same level of dedication, craftsmanship, and care.
+      </p>
+      <p style="font-size:1.1rem; color:#475569; line-height:1.8; margin-bottom:2rem;">
+        From residential homes to concrete roads and commercial spaces, we aim to bring reliability and trust to every build. Our focus is on 
+        <strong>quality materials</strong>, <strong>skilled workmanship</strong>, and <strong>customer satisfaction</strong>—delivered on time, every time.
+      </p>
+      <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin-top:2rem;">
+        <div style="background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:1.2rem 1.8rem; box-shadow:0 4px 14px rgba(0,0,0,0.06); max-width:260px;">
+          <i class="fa-solid fa-handshake" style="font-size:2rem; color:#16a34a;"></i>
+          <h4 style="margin:1rem 0 0.5rem; color:#0f172a;">Integrity</h4>
+          <p style="font-size:0.95rem; color:#475569;">We uphold honesty and transparency in every transaction and project we undertake.</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:1.2rem 1.8rem; box-shadow:0 4px 14px rgba(0,0,0,0.06); max-width:260px;">
+          <i class="fa-solid fa-seedling" style="font-size:2rem; color:#16a34a;"></i>
+          <h4 style="margin:1rem 0 0.5rem; color:#0f172a;">Sustainability</h4>
+          <p style="font-size:0.95rem; color:#475569;">We promote eco-friendly practices and materials that respect the environment.</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:1.2rem 1.8rem; box-shadow:0 4px 14px rgba(0,0,0,0.06); max-width:260px;">
+          <i class="fa-solid fa-helmet-safety" style="font-size:2rem; color:#16a34a;"></i>
+          <h4 style="margin:1rem 0 0.5rem; color:#0f172a;">Quality Workmanship</h4>
+          <p style="font-size:0.95rem; color:#475569;">Every structure we build reflects precision, skill, and the highest safety standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- MATERIALS -->
+  <section id="materials" class="reveal">
+    <div class="container">
+      <h3 class="section-title">Materials we supply</h3>
+      <p class="section-lead">Delivered to your site. Rentals available for instruments and equipment.</p>
+      <div class="carousel" id="mat-carousel">
+        <div class="slides">
+          <div class="slide">
+            <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1531836756938-3f76a04f1a50?q=80&w=2069&auto=format&fit=crop')"></div>
+            <div><h4>Reinforcement steel (Kambi)</h4><p>Deformed bars and mesh in standard sizes for beams, slabs, and columns.</p></div>
+          </div>
+          <div class="slide">
+            <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1565891741441-64926e441838?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div><h4>Cement & sand</h4><p>Fresh cement and washed fine aggregate for mortar and concrete.</p></div>
+          </div>
+          <div class="slide">
+            <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1523419409543-a7f9420f7331?q=80&w=2069&auto=format&fit=crop')"></div>
+            <div><h4>Bricks & rubble</h4><p>Machine‑cut bricks, rubble, and metal for foundations and walling.</p></div>
+          </div>
+          <div class="slide">
+            <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div><h4>Timber & roofing sheets</h4><p>Quality timber, trusses, and roofing sheets with accessories and flashing.</p></div>
+          </div>
+          <div class="slide">
+            <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1603575449153-c08cf1a0fef2?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div><h4>Tiles & fittings</h4><p>Floor and wall tiles, tile adhesive, sanitary fittings, and finish hardware.</p></div>
+          </div>
+          <div class="slide">
+            <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1541976590-713941681591?q=80&w=2069&auto=format&fit=crop')"></div>
+            <div><h4>Equipment & tools</h4><p>Concrete mixers, cutters, vibrators, scaffolding, ladders, and safety gear.</p></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" data-dir="-1">◀</button>
+          <button type="button" data-dir="1">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="reveal">
+    <div class="container stats" id="stats">
+      <div class="stat"><strong data-count="250">0</strong><span>Projects delivered</span></div>
+      <div class="stat"><strong data-count="12">0</strong><span>Years of experience</span></div>
+      <div class="stat"><strong data-count="30">0</strong><span>Active workers</span></div>
+      <div class="stat"><strong data-count="4.9">0</strong><span>Client rating</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="container">
+      <h3 class="section-title">Recent field work</h3>
+      <p class="section-lead">Photos from active construction sites and completed handovers</p>
+      <div class="gallery">
+        <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=2070&auto=format&fit=crop')"></div>
+        <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1974&auto=format&fit=crop')"></div>
+        <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?q=80&w=2070&auto=format&fit=crop')"></div>
+      </div>
+      <div class="cta-band" style="margin-top:1.2rem">
+        <div><strong>Need materials or a site visit</strong><br><span class="section-lead">We can deliver materials and arrange measurement within Galle region</span></div>
+        <a class="btn" href="#contact">Contact team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="container contact">
+      <div class="contact-card">
+        <h3 class="section-title">Contact & location</h3>
+        <p class="section-lead"><strong>Susantha Sirinanda</strong><br>593/1, Colombo Road, Gintota, Galle, Sri Lanka</p></p>
+        <div style="display:grid; gap:.6rem; color:var(--muted)">
+          <div>📞 <strong><a href="tel:+94773447804">+94 777 1000 35</a></strong></div>
+          <div>✉️ <strong><a href="mailto:susanthasirinanda@gmail.com">susanthasirinanda@gmail.com</a></strong></div>
+          <div>🕘 Mon–Sun: 8:00–17:00</div>
+        </div>
+        <div style="margin-top:1rem; border:1px solid var(--line); border-radius:14px; overflow:hidden">
+          <iframe title="Map" width="100%" height="220" style="border:0; display:block" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15843.879!2d80.192!3d6.053!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae1732c7b2b0d0b%3AGalle!2sGalle!5e0!3m2!1sen!2slk!4v1700000000000"></iframe>
+        </div>
+        <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="btn btn-outline" href="tel:+94773447804">Call now</a>
+          <a class="btn btn-outline" href="mailto:susanthasirinanda@gmail.com">Email us</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3 class="section-title">Send a message</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you. We will contact you shortly.');">
+          <input required type="text" placeholder="Full name" />
+          <input required type="tel" placeholder="Phone / WhatsApp" />
+          <input type="email" placeholder="Email (optional)" />
+          <textarea rows="5" placeholder="Project or materials needed (location, quantity)"></textarea>
+          <button class="btn" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand"><div class="logo">MC</div><h1 style="font-size:1rem">Madushanu Constructions & Material Supply</h1></div>
+      <div>© <span id="year"></span> Madushanu Constructions & Material Supply • 🇱🇰 Sri Lanka • All rights reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    const y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+    // Reveal on scroll
+    const io=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }); },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Counters
+    const counters=document.querySelectorAll('[data-count]');
+    const co=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; const end=Number(el.dataset.count); let cur=0; const step=end/60; const inc=()=>{ cur+=step; if(cur>=end){ el.textContent=end; } else { el.textContent=cur.toFixed(end%1?1:0); requestAnimationFrame(inc);} }; inc(); co.unobserve(el);});
+    },{threshold:.5});
+    counters.forEach(el=>co.observe(el));
+
+    // Materials carousel
+    const car=document.getElementById('mat-carousel');
+    if(car){
+      const slides=car.querySelector('.slides');
+      const cards=[...car.querySelectorAll('.slide')];
+      let idx=0;
+      function go(n){ idx=(n+cards.length)%cards.length; slides.style.transform=`translateX(-${idx*100}%)`; }
+      car.querySelectorAll('button[data-dir]').forEach(btn=>btn.addEventListener('click',()=>{ go(idx+Number(btn.dataset.dir)); }));
+      setInterval(()=>go(idx+1), 5000);
+      let startX=null; car.addEventListener('touchstart',e=>startX=e.touches[0].clientX); car.addEventListener('touchend',e=>{ if(startX==null) return; const dx=e.changedTouches[0].clientX-startX; if(Math.abs(dx)>50) go(idx+(dx<0?1:-1)); startX=null; });
+    }
+  </script>
+</body>
+</html>
